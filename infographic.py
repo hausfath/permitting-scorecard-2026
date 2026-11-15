@@ -1,6 +1,7 @@
 """
 Infographic: main provisions of the Bipartisan American Affordability and Jobs
-Act of 2026 (Senate draft, Sept 30 2026) and their likely emissions direction.
+Act of 2026 (Senate substitute amendment SA 6883, Nov 10 2026) and their likely
+emissions direction.
 
 This is a qualitative table, not a data chart. "Helps" and "scale" are author
 judgments documented in METHODS.md; the only numbers shown are anchors that are
@@ -14,8 +15,10 @@ is never encoded by color alone.
 Designed standalone (no reference to an accompanying post). Body text is sized
 at roughly 2% of image width so it stays legible when opened on a phone.
 
-Outputs (1800 px wide): permitting_infographic.png (for the post, with the
-"Not in this bill" box) and permitting_infographic_social.png (without it).
+Outputs (1800 px wide): permitting_infographic.png (full table with the "Not in
+this bill" box), permitting_infographic_social.png (full table without it) and
+permitting_infographic_compact.png (4:5 summary card, one line per provision,
+for the blog post and social media).
 """
 
 import matplotlib.pyplot as plt
@@ -69,7 +72,18 @@ def anchors():
     # to the federal decision under the bill's caps (25 solar EISs, 10 wind EISs, 2010-2024).
     # Recomputed from their real_project_replays table: matches (0.7, 1.3).
     cgep = {"solar": 0.7, "wind": 1.3, "n_solar": 25, "n_wind": 10}
-    return {"c2es": c2es, "cgep": cgep, "q_total": q_total, "q_clean_share": q_clean_share, "q_gas_share": q_gas_share,
+    # Rhodium Group (Nov 2 2026), RHG-NEMS, Sept 30 text: interregional transmission,
+    # interconnection, interregional gas pipelines, ratepayer provisions. Economy-wide
+    # GHG vs current policy in 2040 (low / mid / high emissions scenarios), MMT CO2e.
+    # tx: interregional build rate, TW-mi/yr 2026-40 with the bill; tx_hist: 2015-24.
+    # pipe_pct: pipeline build pace vs 2015-24 in the mid and high cases (text, p. 9).
+    # dc_pct: grid-supplied vs off-grid-gas emissions for incremental data-center load.
+    rhg = {"mt": (5, 107, 148), "year": 2040, "tx": (1.9, 2.6), "tx_hist": 0.7,
+           "pipe_pct": (12, 34), "lng_pct": (8, 15), "dc_pct": (31, 90)}
+    rhg["tx_x"] = tuple(t / rhg["tx_hist"] for t in rhg["tx"])
+    # RFF (Rennert & Bergman, Oct 29 2026), ReEDS, power sector only, vs baseline in 2041.
+    rff = {"mt": 107, "pct": 6, "year": 2041}
+    return {"rhg": rhg, "rff": rff, "c2es": c2es, "cgep": cgep, "q_total": q_total, "q_clean_share": q_clean_share, "q_gas_share": q_gas_share,
             "q_months": q_median_months, "ws_gw": ws_gw, "ws_mt": ws_mt, "ow_gw": ow_gw, "ow_mt": ow_mt,
             "pipe_mt": mt_per_bcfd}
 
@@ -86,58 +100,77 @@ GROUPS = [
         dict(name="Transmission", sec="§§2101–2105, 2109",
              what="FERC backstop siting without a DOE corridor; interregional planning",
              lean="clean", dir="down", dlab="Lowers", scale=3,
-             anchor=f"Modeled with queue reform: power {CO2} −{A['c2es']['mt']} Mt (−{A['c2es']['pct']}%) "
-                    f"in {A['c2es']['year']}, in regions with ~{A['c2es']['demand_share']*100:.0f}% of US demand (C2ES)"),
+             short="Federal backstop siting; interregional planning",
+             anchor=f"Modeled long-distance build rate rises to {A['rhg']['tx_x'][0]:.1f}–{A['rhg']['tx_x'][1]:.1f}x "
+                    f"the 2015–24 pace, the largest effect in Rhodium’s model"),
         dict(name="Interconnection queues", sec="§§2106, 2110, 2111",
-             what="Planned zones with fixed connection costs; faster, automated studies",
+             what="Planned zones with fixed connection costs in organized grid regions;\n"
+                  "faster, automated studies",
+             short="Planned connection zones; faster studies",
              lean="clean", dir="down", dlab="Lowers", scale=2,
              anchor=f"~{A['q_clean_share']*100:.0f}% of the {A['q_total']:,} GW waiting to connect is "
                     f"solar, wind and storage; median wait {A['q_months']} months (LBNL)"),
         dict(name="Renewables and geothermal", sec="§§2213–2214, 2221–2228",
              what="Faster decisions on public land; annual geothermal lease sales",
+             short="Faster public-land decisions; geothermal leasing",
              lean="clean", dir="down", dlab="Lowers", scale=1,
              anchor=f"Replayed under the bill, past solar and wind EISs finish a median "
                     f"{A['cgep']['solar']}–{A['cgep']['wind']} months sooner (Columbia CGEP)"),
         dict(name="Historic-preservation reviews", sec="§2301",
              what="Visual impacts on historic sites mostly no longer count as ‘adverse’",
+             short="Visual impacts mostly no longer count",
              lean="clean", dir="down", dlab="Lowers", scale=1, anchor=None),
         dict(name="Offshore wind leasing", sec="§§2251–2252",
              what="Looser ‘interference with other uses’ test; preferred cable routes",
+             short="Looser leasing test; preferred cable routes",
              lean="clean", dir="down", dlab="Lowers", scale=1, anchor=None),
     ]),
     ("Cuts both ways", [
         dict(name="NEPA deadlines and lawsuit limits", sec="§§1106, 1110, 2201",
              what="Tighter review deadlines; 150 days to sue; courts can’t cancel permits",
+             short="Tighter deadlines; courts can’t cancel permits",
              lean="both", dir="depends", dlab="Either way", scale=0,
              anchor="Clean outnumbered fossil 2.4:1 in 2010–18 EISs (Bennon & Wilson); "
                     "by global emissions, fossil was larger"),
         dict(name="Permit certainty and deadlines", sec="§§1401, 1402(c), 1403",
              what="Protects issued permits; forces decisions on stalled non-NEPA permits",
-             lean="both", dir="down", dlab="Lowers, for now", scale=2,
-             anchor=f"Shields issued permits like the {A['ow_gw']:.1f} GW of paused offshore wind "
-                    f"({OLO:.0f}–{OHI:.0f} Mt{CO2}/yr); deadlines force decisions, not approvals"),
+             short="Protects issued permits; forces decisions",
+             lean="both", dir="down", dlab="Lowers, later", scale=0,
+             anchor="Unlikely to stop current actions against wind (CATF); "
+                    "mostly binds future administrations"),
         dict(name="Damages for permit discrimination", sec="§1402",
-             what="Large damages if agencies intentionally delay or deny a project type",
+             what="Damages if agencies deny or delay a project type in bad faith,\n"
+                  "measured against a 10-year baseline",
+             short="Damages for bad-faith denials or delays",
              lean="both", dir="depends", dlab="Either way", scale=0, anchor=None),
+        dict(name="Data-center cost rules", sec="§§2107, 2114, 2117",
+             what="Data centers must pay the full cost of grid service and upgrades built for them",
+             short="Data centers pay their full grid costs",
+             lean="both", dir="depends", dlab="Either way", scale=0,
+             anchor=f"Grid power for new data centers emits {A['rhg']['dc_pct'][0]}–{A['rhg']['dc_pct'][1]}% less than "
+                    "off-grid gas, but\n   higher costs could push them off-grid (Rhodium)"),
     ]),
     ("Mostly helps fossil fuels", [
         dict(name="Gas pipeline expansion", sec="§§2102(b), 1202, 1204",
              what="Looping and compression in existing corridors skip NEPA; state water-\n"
                   "quality vetoes narrowed, federal wetland permits eased (helps power lines too)",
+             short="Expansions skip review; state vetoes narrowed",
              lean="fossil", dir="up", dlab="Likely raises", scale=2,
-             anchor=f"Each 1 Bcf/d of added capacity ≈ {A['pipe_mt']:.0f} Mt{CO2}/yr "
-                    "if fully used (gross)"),
+             anchor=f"Modeled long-distance pipeline building runs {A['rhg']['pipe_pct'][0]}–{A['rhg']['pipe_pct'][1]}% above its 2015–24 pace\n"
+                    f"   in mid and high cases; LNG exports rise {A['rhg']['lng_pct'][0]}–{A['rhg']['lng_pct'][1]}% (Rhodium)"),
         dict(name="Onshore oil and gas drilling", sec="§§2211, 2229",
              what="No federal permit for many private-land wells; broader NEPA exemptions",
+             short="Fewer federal permits for private-land wells",
              lean="fossil", dir="up", dlab="Raises", scale=1,
              anchor="Output is set mostly by prices; ~57% of added federal oil displaces "
                     "production elsewhere (RFF)"),
         dict(name="Limits on future regulation", sec="§1401",
-             what="Bars agency actions that impede permitted projects’ ‘operation at full\n"
-                  "capacity’; broad wording could hinder future pollution rules",
+             what="Bars agency actions that ‘interfere with’ permitted projects’ ‘operation at\n"
+                  "normal capacity’, except those under ‘any applicable law or regulation’",
+             short="Bars actions that ‘interfere with’ permitted projects",
              lean="fossil", dir="up", dlab="Could raise", scale=0,
-             anchor="Could expose future EPA carbon rules for existing power plants to legal "
-                    "challenge (NRDC; Biber)"),
+             anchor="Supporters say the new exception covers new pollution rules (IFP); "
+                    "critics call it\n   too vague to rely on (Earthjustice)"),
     ]),
 ]
 
@@ -149,7 +182,8 @@ ROW_BASE, ANCHOR_ADD, GROUP_H = 1.06, 0.36, 0.66
 
 
 def row_h(r):
-    return ROW_BASE + LINE * r["what"].count("\n") + (ANCHOR_ADD if r["anchor"] else 0)
+    a = (ANCHOR_ADD + 0.27 * r["anchor"].count("\n")) if r["anchor"] else 0
+    return ROW_BASE + LINE * r["what"].count("\n") + a
 
 
 BOX_H = 1.72   # "Not in this bill" box incl. gap above
@@ -187,7 +221,7 @@ def render(show_box, out):
             color=INK2, va="top")
     y -= 0.58
     ax.text(L, y, "Bipartisan American Affordability and Jobs Act of 2026 "
-            "(Senate draft, Sept. 30, 2026) · updated Oct. 21, 2026", fontsize=14, color=INK3, va="top")
+            "(Senate substitute, Nov. 10, 2026) · updated Nov. 15, 2026", fontsize=14, color=INK3, va="top")
 
     # scale key
     y -= 0.78
@@ -266,16 +300,17 @@ def render(show_box, out):
         "(§§1302–1305), which cut both ways.",
         "‘Helps’ reflects who faces federal obstacles and most NEPA reviews today; "
         "neutral provisions can protect either side later.",
-        "No one has modeled the full bill; other numbers are context anchors. Offshore wind "
-        f"anchor: {OW_CF[0]*100:.0f}–{OW_CF[1]*100:.0f}% capacity factor, {MER[0]:.2f}–{MER[1]:.2f} t{CO2}/MWh displaced.",
+        f"Modeled net effect of the grid and pipeline provisions: US emissions {A['rhg']['mt'][0]}–{A['rhg']['mt'][2]} Mt lower in {A['rhg']['year']} "
+        f"(Rhodium); power sector {A['rff']['mt']} Mt lower in {A['rff']['year']} (RFF).",
+        "Both modeled the Sept. 30 text. No model covers permit certainty, the lawsuit limits or the revised text.",
         "NEPA anchor is a global comparison; US-only, it is roughly even and hinges on how much coal new pipelines displace.",
         "NEPA: federal environmental-review law · EIS: its most detailed review · "
-        "FERC: federal grid regulator · Bcf/d: billion cubic feet/day",
+        "FERC: federal grid regulator · LNG: liquefied natural gas",
     ]
     ax.text(L, 1.97, "\n".join(foot), fontsize=11.5, color=INK3, va="top",
             linespacing=1.5)
-    ax.text(L, 0.62, "Sources: bill text; C2ES/Greenline; Bennon & Wilson (2023); CEQ; Columbia CGEP; RFF (2024); LBNL; "
-            "Harvard EELP; EIA; NRDC; Biber.",
+    ax.text(L, 0.62, "Sources: bill text (SA 6883); Rhodium Group; RFF (2024, 2026); Bennon & Wilson (2023); CEQ; Columbia CGEP; "
+            "LBNL; CATF; IFP; Earthjustice.",
             fontsize=11.5, color=INK3, va="top")
     ax.text(R, 0.3, "Zeke Hausfather · The Climate Brink", fontsize=12.5,
             color=INK3, va="top", ha="right")
@@ -285,9 +320,90 @@ def render(show_box, out):
     print("saved", out, f"{W*150:.0f}x{H*150:.0f}px")
 
 
+def render_compact(out, W=12.0, H=15.0):
+    """4:5 summary card (1800x2250 px): one line per provision plus the modeled
+    headline. Sized for an inline blog image and for social feeds."""
+    fig = plt.figure(figsize=(W, H), dpi=150)
+    fig.patch.set_facecolor(SURFACE)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
+    L, R = 0.55, W - 0.55
+    X_LEAN, X_EM, X_SZ = 7.3, 8.05, 9.8
+
+    def pips(x, yc, n, color, r=0.085, gap=0.25):
+        for i in range(3):
+            ax.add_patch(Circle((x + i * gap, yc), r, facecolor=color if i < n else SURFACE,
+                                edgecolor=color, lw=1.6))
+
+    y = H - 0.5
+    ax.text(L, y, "What’s in the Senate permitting bill", fontsize=31, fontweight="bold",
+            color=INK, va="top")
+    y -= 0.72
+    ax.text(L, y, "…and what each part could mean for US emissions", fontsize=20, color=INK2, va="top")
+
+    # modeled headline band
+    y -= 0.62
+    bh = 1.08
+    ax.add_patch(FancyBboxPatch((L, y - bh), R - L, bh, boxstyle="round,pad=0,rounding_size=0.12",
+                                facecolor="#f0efec", edgecolor="none"))
+    rh, rf = A["rhg"], A["rff"]
+    ax.text(L + 0.25, y - 0.2, f"Modeled together, the grid and pipeline provisions lower US emissions",
+            fontsize=17, fontweight="bold", color=INK, va="top")
+    ax.text(L + 0.25, y - 0.62,
+            f"by {rh['mt'][0]}–{rh['mt'][2]} million tons in {rh['year']} (Rhodium Group); "
+            f"power sector {rf['pct']}% lower in {rf['year']} (RFF)",
+            fontsize=16, color=INK2, va="top")
+    y -= bh
+
+    y -= 0.52
+    for x, lab, ha in [(L, "PROVISION", "left"), (X_LEAN, "HELPS", "center"), (X_EM, "EMISSIONS", "left"),
+                       (X_SZ, "SIZE", "left")]:
+        ax.text(x, y, lab, fontsize=12.5, color=INK3, fontweight="bold", va="center", ha=ha)
+    y -= 0.22
+    ax.plot([L, R], [y, y], color=INK3, lw=1.3)
+
+    ROW, GH = 0.715, 0.47
+    for gname, rows in GROUPS:
+        y -= GH
+        ax.text(L, y + 0.14, gname.upper(), fontsize=13, fontweight="bold", color=INK2, va="center")
+        for r in rows:
+            col, chip = LEAN[r["lean"]]
+            top = y - 0.08
+            ax.text(L, top, r["name"], fontsize=18.5, fontweight="bold", color=INK, va="top")
+            ax.text(L, top - 0.36, r["short"], fontsize=14, color=INK2, va="top")
+            yc = top - 0.3
+            ax.add_patch(FancyBboxPatch((X_LEAN - 0.47, yc - 0.17), 0.94, 0.34,
+                                        boxstyle="round,pad=0,rounding_size=0.08",
+                                        facecolor=col, edgecolor="none"))
+            ax.text(X_LEAN, yc, chip, fontsize=13, fontweight="bold", color="white", ha="center", va="center")
+            ax.text(X_EM, yc, f"{ARROW[r['dir']]} {r['dlab']}", fontsize=15, color=INK, va="center",
+                    fontweight="bold")
+            if r["scale"]:
+                pips(X_SZ + 0.1, yc, r["scale"], EM_COL[r["dir"]])
+                ax.text(X_SZ + 0.8, yc, SCALE[r["scale"]], fontsize=13.5, color=INK2, va="center")
+            else:
+                ax.text(X_SZ, yc, "size unknown", fontsize=13.5, color=INK2, va="center",
+                        fontstyle="italic")
+            y -= ROW
+            ax.plot([L, R], [y + 0.02, y + 0.02], color=RULE, lw=1.0)
+
+    foot = (f"Sizes are author judgments: small <10, moderate 10–100, large >100 Mt{CO2} per year.\n"
+            "Models covered the Sept. 30 text; none covers permit certainty, the lawsuit limits or the "
+            "Nov. 10 revised text.\n"
+            "Sources: bill text (SA 6883), Rhodium Group, Resources for the Future, Columbia CGEP, CATF.")
+    ax.text(L, 1.2, foot, fontsize=11.5, color=INK3, va="top", linespacing=1.5)
+    ax.text(L, 0.3, "Full scorecard: hausfath.github.io/permitting-scorecard-2026", fontsize=12.5,
+            color=INK3, va="top")
+    ax.text(R, 0.3, "Zeke Hausfather · The Climate Brink", fontsize=12.5, color=INK3, va="top", ha="right")
+    fig.savefig(out, dpi=150, facecolor=SURFACE)
+    plt.close(fig)
+    print("saved", out, f"{W*150:.0f}x{H*150:.0f}px", "rows end y=", round(y, 2))
+
+
 if __name__ == "__main__":
     render(show_box=True, out="permitting_infographic.png")          # for the post
     render(show_box=False, out="permitting_infographic_social.png")  # for social media
+    render_compact(out="permitting_infographic_compact.png")         # blog post + social card
     print("anchors:", {k: (tuple(round(x, 1) for x in v) if isinstance(v, tuple)
                            else v if isinstance(v, dict) else round(v, 3))
                        for k, v in A.items()})

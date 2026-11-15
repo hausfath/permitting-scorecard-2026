@@ -75,3 +75,29 @@ Hence 'either way, size unknown'. The anchor names the global basis; the US cave
 - No integrated energy-system modeling by the author. The scale bins are subjective. The only bill-relevant model (C2ES) covers two levers in four regions for one year.
 - The 2024 EPRA estimates (Third Way et al.) are not transferable to this text.
 - The effect of Sept 16, 2026 as the §1401 cutoff date is not understood; I found no source explaining the choice of date.
+
+
+## Update 2026-11-15: published models and the substitute amendment
+
+This section supersedes the table rows above where they conflict. Evidence and tags are in `analyses_to_date.md` (local).
+
+**Bill text.** Rows now follow substitute amendment SA 6883 as printed in the Congressional Record of Nov 10, 2026 (pp. S5471–S5521). Section numbers used on the scorecard are unchanged from the Sept 30 text. Not verified: that SA 6883 matches the sponsors' Nov 7 release, or that it was not modified after Nov 10.
+
+**Model anchors (stored in `anchors()`).**
+- Rhodium Group (Nov 2, 2026; RHG-NEMS; Sept 30 text): economy-wide GHG vs current policy in 2040 of −148 / −107 / −5 MMT in its low / mid / high emissions scenarios. Interregional transmission build 1.9–2.6 TW-mi/yr with the bill vs 0.7 in 2015–24; the 2.7–3.7x ratio on the graphic is computed from those. Interregional gas pipeline building "12% and 34% higher" than the 2015–24 pace in the mid and high cases (still below it in the low case). LNG exports +8–15% beyond current policy. Incremental data-center load emits 31–90% less from the grid than from off-grid gas. Rhodium modeled transmission, interconnection, interregional pipelines and ratepayer provisions; it did not model §§1401–1402, geothermal, advanced transmission technologies or VPPs, and gives no Mt split between provisions.
+- RFF (Rennert & Bergman, Oct 29, 2026; ReEDS; power sector): −107 Mt (−6%) in 2041. It models §§1401–1403 as working as intended and removes baseline wind constraints; CATF (Nov 12) criticises that assumption.
+- Check against the published numbers: values were read from the Rhodium PDF text (pp. 1, 9–10 and Fig. 6 labels) and the RFF page text.
+
+**Rating changes (decided by Zeke, 2026-11-15).**
+- Transmission: stays Large. The central modeled net of transmission, interconnection and pipelines together is ~100 Mt, so Large for transmission alone plus Moderate for interconnection exceeds the modeled combined effect unless the pipeline provisions offset part of it. Rhodium calls transmission its largest effect. Moderate would also be defensible; noted on the page.
+- Permit certainty and deadlines: Moderate → size unknown, label "Lowers, later". CATF concludes the title "may have little deterrent effect" on current actions against wind. The offshore wind anchor (5.8 GW, 7–12 Mt) is dropped from the graphic; `anchors()` still computes it.
+- Data-center cost rules (§§2107, 2114, 2117): new row, Both / Either way / unknown.
+- Gas pipeline expansion: rating unchanged; anchor replaced with Rhodium's build-rate and LNG results. The 20 Mt per Bcf/d gross figure is no longer shown.
+- Limits on future regulation: rating unchanged. Text now reflects "operation at normal capacity" (was "full capacity"), new exception §1401(b)(1)(F) "taken pursuant to any applicable law or regulation" and savings clause §1401(c). Readings differ: IFP says (F) "covers new regulations of general applicability"; Earthjustice calls it "exceptionally vague". "Clear and convincing evidence" was deleted from §1401.
+- Interconnection queues: description notes that §2106 applies to "each Transmission Organization" (read in the text), so not to regions without one.
+- Damages (§1402): description reflects the bad-faith test and 10-year baseline.
+- NEPA remedy (§1110): unchanged word for word; row unchanged.
+
+**Not used as anchors.** Climate Leadership Council "up to 13.5%" (a scaled-up C2ES result); SEIA (method unknown, original not read); CEBA and API/ICF (runs that predate the bill); ACP "290 Mt" (unsourced); a Purdue retrospective reported by MIT Technology Review (no paper found).
+
+**Outputs.** `permitting_infographic_compact.png` (1800x2250, 4:5) is a one-line-per-provision card for the blog post and social media; it uses the same `GROUPS` rows via a `short` field.

@@ -17,33 +17,53 @@ import infographic as ig
 SCALE_MEANING = {3: "large (>100 MtCO2/yr)", 2: "moderate (10-100 MtCO2/yr)",
                  1: "small (<10 MtCO2/yr)", 0: "unknown"}
 ANCHOR_SOURCE = {
-    "Transmission": ("C2ES & Greenline Insights (2026), GenX model of queue reform plus interregional transmission",
-                     "https://www.greenlineinsights.com/interconnection-and-transmission-reform"),
+    "Transmission": ("Rhodium Group (Nov. 2, 2026), interregional build rate with the bill vs 2015-24; author ratio",
+                     "https://rhg.com/research/baaja-us-energy-system-impacts/"),
+    "Data-center cost rules": ("Rhodium Group (Nov. 2, 2026), grid-supplied vs off-grid gas for added data-center load",
+                               "https://rhg.com/research/baaja-us-energy-system-impacts/"),
     "Renewables and geothermal": (
         "Columbia CGEP, permitting-timeline tool, real-project replays (Oct. 21, 2026)",
         "https://www.energypolicy.columbia.edu/how-the-senate-permitting-reform-bill-could-impact-energy-project-timelines/"),
     "Limits on future regulation": (
-        "NRDC assessment (Oct. 19, 2026); see also Biber, Legal Planet (Oct. 16, 2026)",
-        "https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill"),
+        "Institute for Progress (Nov. 8, 2026); Earthjustice (Nov. 8, 2026); bill text as amended (SA 6883)",
+        "https://ifp.org/wp-content/uploads/Project-Certainty-Fixes-in-the-Managers-Amendment.pdf"),
     "NEPA deadlines and lawsuit limits": (
         "Bennon & Wilson (2023), Table 1; emissions weighting: author's preliminary recount of CEQ EIS data",
         "https://github.com/hausfath/permitting-scorecard-2026/blob/main/bw_recount/SUMMARY.md"),
     "Interconnection queues": ("LBNL, Queued Up 2026 edition; author calculation",
                                "https://emp.lbl.gov/publications/queued-2026-edition-characteristics"),
     "Permit certainty and deadlines": (
-        "Five offshore wind projects paused Dec. 22, 2025 (Harvard EELP tracker; nameplate from news coverage); author calculation",
-        "https://eelp.law.harvard.edu/tracker/federal-offshore-wind-deployment"),
-    "Gas pipeline expansion": ("EIA emission factors; author calculation",
-                               "https://www.eia.gov/environment/emissions/co2_vol_mass.php"),
+        "Clean Air Task Force (Nov. 12, 2026)",
+        "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/"),
+    "Gas pipeline expansion": ("Rhodium Group (Nov. 2, 2026)",
+                               "https://rhg.com/research/baaja-us-energy-system-impacts/"),
     "Onshore oil and gas drilling": (
         "Resources for the Future (Prest, 2024)",
         "https://www.rff.org/publications/issue-briefs/federal-permitting-reform-expand-oil-and-gas-leasing-carbon-emissions/"),
 }
 NOTES = [
     "Scale ratings are the author's qualitative judgments of how much each provision could change US "
-    "emissions. No one has modeled the full bill; the one published run (C2ES/Greenline) covers only "
-    "transmission and interconnection in four regions. Other numbers are context anchors, not estimates "
-    "of the bill's effect.",
+    "emissions. Two models now cover the grid and pipeline provisions together. Rhodium Group finds US "
+    f"emissions {ig.A['rhg']['mt'][0]}-{ig.A['rhg']['mt'][2]} Mt lower in {ig.A['rhg']['year']} across its three scenarios "
+    f"({ig.A['rhg']['mt'][1]} Mt in the middle one); Resources for the Future finds power-sector CO2 "
+    f"{ig.A['rff']['mt']} Mt ({ig.A['rff']['pct']}%) lower in {ig.A['rff']['year']}. Neither separates transmission from "
+    "interconnection or pipelines, so the row sizes remain judgments. Both modeled the Sept. 30 text. No model covers "
+    "permit certainty, the lawsuit limits or the revised text.",
+    "Transmission stays 'large' although the central modeled net effect of transmission, interconnection and "
+    "pipelines together is about 100 Mt: Rhodium reports transmission as its largest effect and the pipeline "
+    "provisions push the other way. Rating it 'moderate' would also be defensible.",
+    "Revised text (substitute amendment SA 6883, Nov. 10, 2026): sec. 1401 now bars interference with a project's "
+    "'operation at normal capacity' (was 'full capacity') and adds an exception for actions 'taken pursuant to any "
+    "applicable law or regulation' plus a general savings clause. Supporters read the exception as covering new "
+    "pollution rules; critics call it too vague to rely on. The consolidated interconnection planning section "
+    "(sec. 2106) applies to Transmission Organizations, so not to regions without one. The NEPA remedy limit "
+    "(remand only, no vacatur or injunction) is unchanged.",
+    "Permit certainty moved from 'moderate' to 'size unknown' on Nov. 15: the Clean Air Task Force concludes the "
+    "provisions 'may have little deterrent effect' on the current administration's actions against wind, so the "
+    "benefit depends mostly on future administrations.",
+    "Data-center cost rules (sec. 2107) are a new row. Rhodium finds supplying added data-center load from the grid "
+    f"emits {ig.A['rhg']['dc_pct'][0]}-{ig.A['rhg']['dc_pct'][1]}% less than off-grid gas, but the rules raise data centers' "
+    "grid costs, which could push some off-grid. That leakage is not modeled.",
     "NEPA row: clean projects outnumber fossil in federal environmental reviews (2.4:1 in Bennon & Wilson's 2010-18 "
     "sample; about 1.5:1 in the author's recount of all CEQ energy EISs). Weighted by emissions in that recount "
     "(preliminary; internally reviewed), fossil projects were larger on a global basis in 2010-17 under most "
@@ -51,16 +71,10 @@ NOTES = [
     "hinges on how much coal new gas pipelines displaced. Reviews finished in 2017-20 leaned heavily fossil; those "
     "finished in 2021-24, which include offshore wind and BLM's Western Solar Plan, leaned clean, though much of that "
     "clean capacity is permitted but unbuilt. Hence 'either way, size unknown'.",
-    "Sec. 1401 appears twice. Its protection of issued permits currently shields wind and solar, but legal "
-    "analysts warn its broad wording could also hinder future pollution rules for operating facilities. "
-    "The manager's amendment may change it.",
+    "Sec. 1401 appears twice. Its protection of issued permits could shield wind and solar, but legal "
+    "analysts warn its wording could also hinder future pollution rules for operating facilities.",
     "'Helps' reflects who faces federal obstacles and most NEPA reviews today; neutral provisions can "
     "protect either side under future administrations.",
-    "Offshore wind anchor assumes a 40-45% capacity factor and 0.35-0.50 tCO2/MWh displaced. For scale, "
-    f"plaintiffs' consultants (Charles River Associates) put {ig.A['ws_gw']:.0f} GW of wind, solar and hybrid capacity "
-    f"as canceled or delayed by federal actions, {ig.LO:.0f}-{ig.HI:.0f} MtCO2/yr if built (25-35% capacity factor). "
-    "Most of it awaits approvals, which the bill's deadlines force decisions on but do not guarantee, so that "
-    "range is what is at stake, not the bill's effect.",
     "Also in the bill: faster Endangered Species Act consultations and limits on challenges "
     "(secs. 1302-1305), which cut both ways.",
     "Not in this bill (unlike the 2024 Manchin-Barrasso bill): mandatory oil and gas lease sales, coal "
@@ -68,8 +82,20 @@ NOTES = [
     "2025 budget law already mandated oil, gas and coal leasing; DOE lifted the LNG export pause in Jan. 2025.",
 ]
 SOURCES = [
-    ("Bill text (Senate draft, Sept. 30, 2026)",
-     "https://www.energy.senate.gov/wp-content/uploads/2026/09/Bipartisan-American-Affordability-and-Jobs-Act.pdf"),
+    ("Bill text as amended (substitute amendment SA 6883, Congressional Record, Nov. 10, 2026)",
+     "https://www.govinfo.gov/content/pkg/CREC-2026-11-10/pdf/CREC-2026-11-10-pt1-PgS5471-13.pdf"),
+    ("Bill text as introduced (S. 5653, Sept. 30, 2026)",
+     "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm"),
+    ("Rhodium Group, Estimating the US energy system impacts of BAAJA (Nov. 2, 2026)",
+     "https://rhg.com/research/baaja-us-energy-system-impacts/"),
+    ("Resources for the Future, Projected effects of BAAJA on the power sector (Oct. 29, 2026)",
+     "https://www.rff.org/publications/issue-briefs/projected-effects-of-the-bipartisan-american-affordability-and-jobs-act-on-the-power-sector/"),
+    ("Clean Air Task Force, permitting certainty after the manager's amendment (Nov. 12, 2026)",
+     "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/"),
+    ("Institute for Progress, Project certainty fixes in the manager's amendment (Nov. 8, 2026)",
+     "https://ifp.org/wp-content/uploads/Project-Certainty-Fixes-in-the-Managers-Amendment.pdf"),
+    ("Earthjustice, takeaways on the manager's amendment (Nov. 8, 2026)",
+     "https://earthjustice.org/document/baaja-updated-managers-amendment-analysis"),
     ("C2ES & Greenline Insights, grid impacts of interconnection queue reform and interregional transmission (2026)",
      "https://www.greenlineinsights.com/interconnection-and-transmission-reform"),
     ("Bennon & Wilson, NEPA litigation over large energy and transport projects (ELR, 2023)",
@@ -83,10 +109,6 @@ SOURCES = [
     ("LBNL, Queued Up: 2026 edition (interconnection queues)", "https://emp.lbl.gov/publications/queued-2026-edition-characteristics"),
     ("Resources for the Future, federal leasing and global emissions (2024)",
      "https://www.rff.org/publications/issue-briefs/federal-permitting-reform-expand-oil-and-gas-leasing-carbon-emissions/"),
-    ("Harvard EELP, federal offshore wind deployment tracker",
-     "https://eelp.law.harvard.edu/tracker/federal-offshore-wind-deployment"),
-    ("Utility Dive on Renew Northeast v. DOI (Apr. 2026)",
-     "https://www.utilitydive.com/news/court-trump-wind-solar-permitting/818152/"),
     ("NRDC, Assessment of BAAJA (Oct. 19, 2026)",
      "https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill"),
     ("Eric Biber, A major problem with \"permit certainty\" (Legal Planet, Oct. 16, 2026)",
@@ -97,7 +119,7 @@ CREDIT = "Zeke Hausfather, The Climate Brink"
 
 def plain(s):
     """Strip matplotlib mathtext and line breaks for text output."""
-    s = s.replace("CO$_2$", "CO₂").replace("\n", " ")
+    s = re.sub(r"\s+", " ", s.replace("CO$_2$", "CO₂"))
     s = re.sub(r"-\s+", "-", s) if "water-\n" in s else s
     return s.replace("water- quality", "water-quality").strip()
 
@@ -253,7 +275,7 @@ footer {{ font-size: .9rem; color: var(--ink3); }}
   <header>
     <h1>What's in the Senate permitting deal, and what it could mean for US emissions</h1>
     <p class="dek">A provision-by-provision scorecard of the Bipartisan American Affordability and Jobs Act of 2026: who each part helps today, and the likely direction and rough scale of its effect on US emissions.</p>
-    <p class="meta">Senate draft of Sept. 30, 2026 · Updated Oct. 21, 2026 · Analysis by {credit}</p>
+    <p class="meta">Senate substitute of Nov. 10, 2026 · Updated Nov. 15, 2026 · Analysis by {credit}</p>
   </header>
 
   <div class="key" aria-label="Emissions scale key">
@@ -364,6 +386,7 @@ if __name__ == "__main__":
     os.makedirs("share", exist_ok=True)
     import shutil
     shutil.copy("permitting_infographic_social.png", "share/permitting_infographic_social.png")
+    shutil.copy("permitting_infographic_compact.png", "share/permitting_infographic_compact.png")
     with open("share/index.html", "w", encoding="utf-8") as f:
         f.write(build_html(data, csv_text))
     with open("index.html", "w", encoding="utf-8") as f:   # GitHub Pages site root
