@@ -139,3 +139,21 @@ This section supersedes earlier sections where they conflict.
 The two weakest directional calls are permit certainty (a net "lowers" assumes protection of clean permits outweighs protection of fossil permits over time) and gas pipelines (the only two models that include pipelines find no net increase in what they cover).
 
 **Kircher (Purdue, Nov 16 version): not used as an anchor.** Domestic energy CO2e +120 Mt/yr (95% interval −129 to +369). It is a six-flow energy-accounting identity for 2025 with Monte Carlo over four assumed scalars; no bill provision is mapped to an input. The sign follows from an assumed fossil production increase of 5% ± 3%; with that set to zero the paper reports −11 Mt (−231 to +252). Its methane baseline (0.98 Gt CO2e) comes from the author's own 2025 paper and is well above the EPA inventory. It is cited in the page notes as the dissent, with these reasons. Its code is public and was not run here.
+
+## Update 2026-12-01: NRDC electric-sector modeling added
+
+Source: [NRDC, BAAJA Electric Sector Modeling](https://www.nrdc.org/media/baaja-electric-sector-modeling) (backgrounder, Nov 30 2026), read in full including the chart and table. The model is not named and there is no methods appendix. Power sector only. Tariffs on generation and transmission capital costs run through 2040 in all cases.
+
+| Scenario | 2050 power-sector CO2 (MMT, chart labels) | vs. Reference without Order 1920 (table) | Cumulative (table) |
+|---|---|---|---|
+| Reference without FERC Order 1920 | 1,273 | 0 | 0 |
+| Reference (with Order 1920) | 1,199 | −75 | −921 |
+| Low Emissions with BAAJA | 1,166 | −108 | −1,973 |
+| High Emissions with BAAJA | 1,364 | +90 | +459 |
+
+- **Low case:** "Power sector carbon emissions are about 100 million metric tons (MMT) lower in 2035 due to these provisions." This is stored as `nrdc["mt"]` and sets the lower end of the combined transmission and interconnection range, now 100–173 Mt (NRDC to C2ES, both 2035; RFF is 107 Mt in 2041). In 2050 NRDC attributes 75 MMT to Order 1920 "and an incremental 33 MMT from the bill"; `bill_2050` is computed as 108 − 75.
+- **High case:** assumes lower gas prices, higher data-center demand and Trump administration permitting barriers through 2028. It is not a with/without-bill comparison. NRDC: "While these assumptions may not be fully attributable to BAAJA, they serve as a useful bound," and "We have not run a stand-alone high emissions scenario without BAAJA." It is therefore reported in the page notes as a bound and not used as an anchor.
+- **Inconsistency in the source:** the text says the high case is 90 MMT above the "business-as-usual Reference case"; the table and chart show 90 is against the reference without Order 1920 (1,364 − 1,273 = 91). Against the Reference with Order 1920 it is 165. The page note uses the table's definition.
+- **Ratings:** no change. The combined range now starts at the 100 Mt edge of the "large" bin, so rating both rows large is the generous reading; the overlap note stands. NRDC's judgment that lawsuits under §§1401–1402 will not resolve wind barriers before 2028 is consistent with "Lowers, later" for permit certainty.
+- **What NRDC adds as critique:** other models hold demand and gas prices fixed across cases, assume administrative barriers ease, and credit regional planning to the bill although Order 1920 already requires it. In NRDC's chart the Order 1920 effect in 2035 is small (about 15 MMT, read by eye from the lines, not a labeled value).
+- Not checked: which bill text NRDC modeled.

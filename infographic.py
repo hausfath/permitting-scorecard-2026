@@ -89,7 +89,13 @@ def anchors():
     rhg["tx_x"] = tuple(t / rhg["tx_hist"] for t in rhg["tx"])
     # RFF (Rennert & Bergman, Oct 29 2026), ReEDS, power sector only, vs baseline in 2041.
     rff = {"mt": 107, "pct": 6, "year": 2041}
-    return {"rhg": rhg, "rff": rff, "c2es": c2es, "cgep": cgep, "q_total": q_total, "q_clean_share": q_clean_share, "q_gas_share": q_gas_share,
+    # NRDC backgrounder (Nov 30 2026), power sector only; model not named, no methods appendix.
+    # mt: Low Emissions with BAAJA vs Reference in 2035 ("about 100 MMT lower", text).
+    # 2050 table, all vs a reference WITHOUT FERC Order 1920: Reference -75, Low -108, High +90,
+    # so the bill adds 33 in the low case. The high case has no matching no-bill run.
+    nrdc = {"mt": 100, "year": 2035, "o1920_2050": 75, "low_2050": 108, "high_2050": 90}
+    nrdc["bill_2050"] = nrdc["low_2050"] - nrdc["o1920_2050"]
+    return {"rhg": rhg, "rff": rff, "c2es": c2es, "nrdc": nrdc, "cgep": cgep, "q_total": q_total, "q_clean_share": q_clean_share, "q_gas_share": q_gas_share,
             "q_months": q_median_months, "ws_gw": ws_gw, "ws_mt": ws_mt, "ow_gw": ow_gw, "ow_mt": ow_mt,
             "pipe_mt": mt_per_bcfd}
 
@@ -227,7 +233,7 @@ def render(show_box, out):
             color=INK2, va="top")
     y -= 0.58
     ax.text(L, y, "Bipartisan American Affordability and Jobs Act of 2026 "
-            "(as passed by the Senate, Nov. 19, 2026) · updated Nov. 30, 2026", fontsize=14, color=INK3, va="top")
+            "(as passed by the Senate, Nov. 19, 2026) · updated Dec. 1, 2026", fontsize=14, color=INK3, va="top")
 
     # scale key
     y -= 0.78
@@ -309,16 +315,16 @@ def render(show_box, out):
         f"Modeled net effect of the grid and pipeline provisions: US emissions {A['rhg']['mt'][0]}–{A['rhg']['mt'][2]} Mt lower in {A['rhg']['year']} "
         f"(Rhodium); power sector {A['rff']['mt']} Mt lower in {A['rff']['year']} (RFF).",
         f"Transmission and interconnection work together, so their sizes overlap: with both, power-sector {CO2} is "
-        f"{A['c2es']['mt']} Mt lower in {A['c2es']['year']} (C2ES).",
-        "All three modeled the Sept. 30 text. They treat permit certainty only as added wind; none covers the lawsuit "
-        "limits or the text as passed.",
+        f"{A['nrdc']['mt']}–{A['c2es']['mt']} Mt lower in {A['c2es']['year']} (NRDC, C2ES).",
+        "Rhodium, RFF and C2ES modeled the Sept. 30 text and treat permit certainty only as added wind; no model "
+        "covers the lawsuit limits.",
         "NEPA anchor is a global comparison; US-only, it is roughly even and hinges on how much coal new pipelines displace.",
         "NEPA: federal environmental-review law · EIS: its most detailed review · "
         "FERC: federal grid regulator · LNG: liquefied natural gas",
     ]
     ax.text(L, 2.21, "\n".join(foot), fontsize=11.5, color=INK3, va="top",
             linespacing=1.5)
-    ax.text(L, 0.62, "Sources: bill text (SA 6883); Rhodium; RFF (2024, 2026); C2ES/Greenline; Bennon & Wilson (2023); CEQ; "
+    ax.text(L, 0.62, "Sources: bill text (SA 6883); Rhodium; RFF; C2ES/Greenline; NRDC; Bennon & Wilson (2023); CEQ; "
             "Columbia CGEP; CATF; IFP; Earthjustice.",
             fontsize=11.5, color=INK3, va="top")
     ax.text(R, 0.3, "Zeke Hausfather · The Climate Brink", fontsize=12.5,
@@ -398,10 +404,9 @@ def render_compact(out, W=12.0, H=15.0):
 
     foot = (f"Sizes are author judgments: small <10, moderate 10–100, large >100 Mt{CO2} per year. "
             "Transmission and interconnection overlap.\n"
-            "Models covered the Sept. 30 text and treat permit certainty only as added wind; none covers the "
-            "lawsuit limits.\n"
+            "Models treat permit certainty mostly as added wind, and none covers the lawsuit limits.\n"
             "Passed by the Senate Nov. 19, 2026. Sources: bill text (SA 6883), Rhodium Group, Resources for the "
-            "Future, C2ES/Greenline, CATF.")
+            "Future, C2ES/Greenline, NRDC, CATF.")
     ax.text(L, 1.2, foot, fontsize=11.5, color=INK3, va="top", linespacing=1.5)
     ax.text(L, 0.3, "Full scorecard: hausfath.github.io/permitting-scorecard-2026", fontsize=12.5,
             color=INK3, va="top")

@@ -43,16 +43,17 @@ ANCHOR_SOURCE = {
 }
 NOTES = [
     "Scale ratings are the author's qualitative judgments of how much each provision could change US "
-    "emissions. Three models now cover the grid provisions, two of them with pipelines. Rhodium Group finds US "
+    "emissions. Four models now cover the grid provisions, two of them with pipelines. Rhodium Group finds US "
     f"emissions {ig.A['rhg']['mt'][0]}-{ig.A['rhg']['mt'][2]} Mt lower in {ig.A['rhg']['year']} across its three scenarios "
     f"({ig.A['rhg']['mt'][1]} Mt in the middle one); Resources for the Future finds power-sector CO2 "
     f"{ig.A['rff']['mt']} Mt ({ig.A['rff']['pct']}%) lower in {ig.A['rff']['year']}; C2ES and Greenline Insights find it "
-    f"{ig.A['c2es']['mt']} Mt ({ig.A['c2es']['pct']}%) lower in {ig.A['c2es']['year']}. All three modeled the Sept. 30 text. "
-    "They represent permit certainty only as added wind capacity, and none covers the lawsuit limits or the text as "
-    "passed. The row sizes remain judgments.",
+    f"{ig.A['c2es']['mt']} Mt ({ig.A['c2es']['pct']}%) lower in {ig.A['c2es']['year']}; "
+    f"NRDC finds it about {ig.A['nrdc']['mt']} Mt lower in {ig.A['nrdc']['year']} in its favorable case. Rhodium, RFF "
+    "and C2ES modeled the Sept. 30 text, not the text as passed, and represent permit certainty only as added wind "
+    "capacity. No model covers the lawsuit limits. The row sizes remain judgments.",
     "Transmission and interconnection are both rated 'large' (interconnection moved up from 'moderate' on Nov. 30), "
     "but the two overlap and should not be added: modeled together they cut roughly "
-    f"{ig.A['rff']['mt']}-{ig.A['c2es']['mt']} Mt a year from the power sector. The models disagree on which does the "
+    f"{ig.A['nrdc']['mt']}-{ig.A['c2es']['mt']} Mt a year from the power sector. The models disagree on which does the "
     "work. Rhodium reports transmission as its largest effect. In the C2ES model, emissions reductions 'essentially "
     f"disappear without interconnection reform': transmission alone adds under {ig.A['c2es']['no_ix_gw']} GW of wind, "
     f"solar and storage, against {ig.A['c2es']['gw']} GW with queue reform. That split follows from the C2ES baseline, "
@@ -61,6 +62,14 @@ NOTES = [
     "rise toward the rate in Texas, while the revised text limits consolidated interconnection planning (sec. 2106) "
     "to regions with a Transmission Organization; its baseline allows no new transfer capacity between regions; and "
     "up to a fifth of its emissions cut comes from an assumed 15 GW of onshore wind released by permit certainty.",
+    f"NRDC's power-sector modeling (Nov. 30) is the most cautious of the four. In its favorable case, with "
+    f"assumptions like the other models', power-sector CO2 is about {ig.A['nrdc']['mt']} Mt lower in "
+    f"{ig.A['nrdc']['year']}. By 2050 the bill adds {ig.A['nrdc']['bill_2050']} Mt of cuts beyond the "
+    f"{ig.A['nrdc']['o1920_2050']} Mt NRDC credits to FERC Order 1920, which already requires regional transmission "
+    "planning. Its unfavorable case, with cheaper gas, more data-center demand and wind and solar permits blocked "
+    f"through 2028, ends {ig.A['nrdc']['high_2050']} Mt higher in 2050 than a reference without Order 1920. NRDC notes "
+    "that those assumptions 'may not be fully attributable to BAAJA' and that it ran no matching case without the "
+    "bill, so that figure bounds the outlook rather than measuring the bill's effect. NRDC opposes the bill.",
     f"Context for the interconnection row: about {ig.A['q_clean_share']*100:.0f}% of the {ig.A['q_total']:,} GW waiting "
     f"to connect is solar, wind and storage, and projects built in 2025 waited a median {ig.A['q_months']} months (LBNL).",
     "One analysis finds the opposite sign. Kevin Kircher (Purdue, Nov. 16) estimates domestic energy emissions 120 Mt "
@@ -123,6 +132,8 @@ SOURCES = [
      "https://earthjustice.org/document/baaja-updated-managers-amendment-analysis"),
     ("C2ES & Greenline Insights, National grid and economic impacts of BAAJA (Nov. 6, 2026)",
      "https://www.greenlineinsights.com/s/National-BAAJA-Modeling-Issue-Brief_C2ES_GLI-110626.pdf"),
+    ("NRDC, BAAJA electric sector modeling (Nov. 30, 2026)",
+     "https://www.nrdc.org/media/baaja-electric-sector-modeling"),
     ("Rhodium Group, The impact of permitting reform on state-level residential electricity prices and bills (Nov. 12, 2026)",
      "https://rhg.com/wp-content/uploads/2026/11/The-Impact-of-Permitting-Reform-on-State-level-Residential-Electricity-Prices-and-Bills.pdf"),
     ("Kevin Kircher, Potential impacts of BAAJA on United States energy systems (Nov. 16, 2026 version)",
@@ -306,7 +317,7 @@ footer {{ font-size: .9rem; color: var(--ink3); }}
   <header>
     <h1>What's in the Senate permitting bill, and what it could mean for US emissions</h1>
     <p class="dek">A provision-by-provision scorecard of the Bipartisan American Affordability and Jobs Act of 2026: who each part helps today, and the likely direction and rough scale of its effect on US emissions.</p>
-    <p class="meta">As passed by the Senate, Nov. 19, 2026 · Updated Nov. 30, 2026 · Analysis by {credit}</p>
+    <p class="meta">As passed by the Senate, Nov. 19, 2026 · Updated Dec. 1, 2026 · Analysis by {credit}</p>
   </header>
 
   <div class="key" aria-label="Emissions scale key">
