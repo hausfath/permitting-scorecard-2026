@@ -157,3 +157,13 @@ Source: [NRDC, BAAJA Electric Sector Modeling](https://www.nrdc.org/media/baaja-
 - **Ratings:** no change. The combined range now starts at the 100 Mt edge of the "large" bin, so rating both rows large is the generous reading; the overlap note stands. NRDC's judgment that lawsuits under §§1401–1402 will not resolve wind barriers before 2028 is consistent with "Lowers, later" for permit certainty.
 - **What NRDC adds as critique:** other models hold demand and gas prices fixed across cases, assume administrative barriers ease, and credit regional planning to the bill although Order 1920 already requires it. In NRDC's chart the Order 1920 effect in 2035 is small (about 15 MMT, read by eye from the lines, not a labeled value).
 - Not checked: which bill text NRDC modeled.
+
+## Update 2026-12-01 (later): transmission and interconnection rows merged
+
+Decided by Zeke, 2026-12-01. The separate "Transmission" and "Interconnection queues" rows are now one row, "Transmission and interconnection" (§§2101–2106, 2109–2111), rated Lowers, large. The scorecard has 11 rows.
+
+- **Why:** every model figure is for the pair (NRDC about 100 Mt in 2035, RFF 107 Mt in 2041, C2ES 173 Mt in 2035), and the models disagree on attribution (C2ES credits queue reform, Rhodium transmission, NRDC consolidated planning and advanced transmission technologies). Two "large" rows implied more than 200 Mt to a reader who skipped the overlap footnote.
+- **Anchor:** the 100–173 Mt range (bound to `nrdc["mt"]` and `c2es["mt"]`) plus Rhodium's interregional build-rate ratio. The 2035 range uses NRDC's favorable case; its unfavorable case is not a with/without-bill comparison (see the section above).
+- **What is lost from the graphic:** interconnection as its own line. The detail that §2106 applies only to regions with a Transmission Organization stays in the page notes, with the LBNL queue context.
+- **Layout:** the overlap footnote is removed from all three graphics; the compact card's row pitch went from 0.715 to 0.78 to keep 11 rows filling the same space.
+- Earlier sections of this file that describe two rows are left as the historical record.

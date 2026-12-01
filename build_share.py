@@ -17,8 +17,10 @@ import infographic as ig
 SCALE_MEANING = {3: "large (>100 MtCO2/yr)", 2: "moderate (10-100 MtCO2/yr)",
                  1: "small (<10 MtCO2/yr)", 0: "unknown"}
 ANCHOR_SOURCE = {
-    "Transmission": ("Rhodium Group (Nov. 2, 2026), interregional build rate with the bill vs 2015-24; author ratio",
-                     "https://rhg.com/research/baaja-us-energy-system-impacts/"),
+    "Transmission and interconnection": (
+        "NRDC (Nov. 30, 2026) and C2ES & Greenline Insights (Nov. 6, 2026), power-sector CO2 in 2035; "
+        "Rhodium Group (Nov. 2, 2026), interregional build rate vs 2015-24 (author ratio)",
+        "https://www.greenlineinsights.com/s/National-BAAJA-Modeling-Issue-Brief_C2ES_GLI-110626.pdf"),
     "Data-center cost rules": ("Rhodium Group (Nov. 2, 2026), grid-supplied vs off-grid gas for added data-center load",
                                "https://rhg.com/research/baaja-us-energy-system-impacts/"),
     "Renewables and geothermal": (
@@ -30,8 +32,6 @@ ANCHOR_SOURCE = {
     "NEPA deadlines and lawsuit limits": (
         "Bennon & Wilson (2023), Table 1; emissions weighting: author's preliminary recount of CEQ EIS data",
         "https://github.com/hausfath/permitting-scorecard-2026/blob/main/bw_recount/SUMMARY.md"),
-    "Interconnection queues": ("C2ES & Greenline Insights, national modeling brief (Nov. 6, 2026)",
-                               "https://www.greenlineinsights.com/s/National-BAAJA-Modeling-Issue-Brief_C2ES_GLI-110626.pdf"),
     "Permit certainty and deadlines": (
         "Clean Air Task Force (Nov. 12, 2026)",
         "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/"),
@@ -51,8 +51,8 @@ NOTES = [
     f"NRDC finds it about {ig.A['nrdc']['mt']} Mt lower in {ig.A['nrdc']['year']} in its favorable case. Rhodium, RFF "
     "and C2ES modeled the Sept. 30 text, not the text as passed, and represent permit certainty only as added wind "
     "capacity. No model covers the lawsuit limits. The row sizes remain judgments.",
-    "Transmission and interconnection are both rated 'large' (interconnection moved up from 'moderate' on Nov. 30), "
-    "but the two overlap and should not be added: modeled together they cut roughly "
+    "Transmission and interconnection were separate rows until Dec. 1 and are now one row rated 'large'. Every model "
+    "result is for the two together: they cut roughly "
     f"{ig.A['nrdc']['mt']}-{ig.A['c2es']['mt']} Mt a year from the power sector. The models disagree on which does the "
     "work. Rhodium reports transmission as its largest effect. In the C2ES model, emissions reductions 'essentially "
     f"disappear without interconnection reform': transmission alone adds under {ig.A['c2es']['no_ix_gw']} GW of wind, "
@@ -70,7 +70,7 @@ NOTES = [
     f"through 2028, ends {ig.A['nrdc']['high_2050']} Mt higher in 2050 than a reference without Order 1920. NRDC notes "
     "that those assumptions 'may not be fully attributable to BAAJA' and that it ran no matching case without the "
     "bill, so that figure bounds the outlook rather than measuring the bill's effect. NRDC opposes the bill.",
-    f"Context for the interconnection row: about {ig.A['q_clean_share']*100:.0f}% of the {ig.A['q_total']:,} GW waiting "
+    f"Context for interconnection: about {ig.A['q_clean_share']*100:.0f}% of the {ig.A['q_total']:,} GW waiting "
     f"to connect is solar, wind and storage, and projects built in 2025 waited a median {ig.A['q_months']} months (LBNL).",
     "One analysis finds the opposite sign. Kevin Kircher (Purdue, Nov. 16) estimates domestic energy emissions 120 Mt "
     "a year higher (95% range -129 to +369). It is an energy-accounting exercise rather than a model of the bill's "

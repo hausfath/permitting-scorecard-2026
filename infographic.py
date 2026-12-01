@@ -109,19 +109,15 @@ OLO, OHI = A["ow_mt"]    # shown on graphic
 
 GROUPS = [
     ("Mostly helps clean energy", [
-        dict(name="Transmission", sec="§§2101–2105, 2109",
-             what="FERC backstop siting without a DOE corridor; interregional planning",
+        # Transmission and interconnection were separate rows until Dec 1 2026. Merged because
+        # every model number is for the pair and the models disagree on which does the work.
+        dict(name="Transmission and interconnection", sec="§§2101–2106, 2109–2111",
+             what="FERC backstop siting and interregional planning for new lines;\n"
+                  "planned connection zones and faster queue studies",
              lean="clean", dir="down", dlab="Lowers", scale=3,
-             short="Federal backstop siting; interregional planning",
-             anchor=f"Modeled long-distance build rate rises to {A['rhg']['tx_x'][0]:.1f}–{A['rhg']['tx_x'][1]:.1f}x "
-                    f"the 2015–24 pace, the largest effect in Rhodium’s model"),
-        dict(name="Interconnection queues", sec="§§2106, 2110, 2111",
-             what="Planned zones with fixed connection costs in organized grid regions;\n"
-                  "faster, automated studies",
-             short="Planned connection zones; faster studies",
-             lean="clean", dir="down", dlab="Lowers", scale=3,
-             anchor=f"Power-sector emissions {A['c2es']['mt']} Mt ({A['c2es']['pct']}%) lower in {A['c2es']['year']} in C2ES’s national model;\n"
-                    f"   nearly all of the cut depends on queue reform"),
+             short="Backstop siting for new lines; faster grid connection",
+             anchor=f"Power-sector emissions {A['nrdc']['mt']}–{A['c2es']['mt']} Mt lower in {A['c2es']['year']} (NRDC, C2ES);\n"
+                    f"   long-distance lines built at {A['rhg']['tx_x'][0]:.1f}–{A['rhg']['tx_x'][1]:.1f}x the 2015–24 pace (Rhodium)"),
         dict(name="Renewables and geothermal", sec="§§2213–2214, 2221–2228",
              what="Faster decisions on public land; annual geothermal lease sales",
              short="Faster public-land decisions; geothermal leasing",
@@ -201,7 +197,7 @@ def row_h(r):
 BOX_H = 1.72   # "Not in this bill" box incl. gap above
 
 def render(show_box, out):
-    H = 3.65 + len(GROUPS) * GROUP_H + sum(row_h(r) for _, rs in GROUPS for r in rs) + 3.94 - (0 if show_box else BOX_H)
+    H = 3.65 + len(GROUPS) * GROUP_H + sum(row_h(r) for _, rs in GROUPS for r in rs) + 3.70 - (0 if show_box else BOX_H)
 
     fig = plt.figure(figsize=(W, H), dpi=150)
     fig.patch.set_facecolor(SURFACE)
@@ -314,15 +310,13 @@ def render(show_box, out):
         "neutral provisions can protect either side later.",
         f"Modeled net effect of the grid and pipeline provisions: US emissions {A['rhg']['mt'][0]}–{A['rhg']['mt'][2]} Mt lower in {A['rhg']['year']} "
         f"(Rhodium); power sector {A['rff']['mt']} Mt lower in {A['rff']['year']} (RFF).",
-        f"Transmission and interconnection work together, so their sizes overlap: with both, power-sector {CO2} is "
-        f"{A['nrdc']['mt']}–{A['c2es']['mt']} Mt lower in {A['c2es']['year']} (NRDC, C2ES).",
         "Rhodium, RFF and C2ES modeled the Sept. 30 text and treat permit certainty only as added wind; no model "
         "covers the lawsuit limits.",
         "NEPA anchor is a global comparison; US-only, it is roughly even and hinges on how much coal new pipelines displace.",
         "NEPA: federal environmental-review law · EIS: its most detailed review · "
         "FERC: federal grid regulator · LNG: liquefied natural gas",
     ]
-    ax.text(L, 2.21, "\n".join(foot), fontsize=11.5, color=INK3, va="top",
+    ax.text(L, 1.97, "\n".join(foot), fontsize=11.5, color=INK3, va="top",
             linespacing=1.5)
     ax.text(L, 0.62, "Sources: bill text (SA 6883); Rhodium; RFF; C2ES/Greenline; NRDC; Bennon & Wilson (2023); CEQ; "
             "Columbia CGEP; CATF; IFP; Earthjustice.",
@@ -377,7 +371,7 @@ def render_compact(out, W=12.0, H=15.0):
     y -= 0.22
     ax.plot([L, R], [y, y], color=INK3, lw=1.3)
 
-    ROW, GH = 0.715, 0.47
+    ROW, GH = 0.78, 0.47   # 11 rows; was 0.715 with 12
     for gname, rows in GROUPS:
         y -= GH
         ax.text(L, y + 0.14, gname.upper(), fontsize=13, fontweight="bold", color=INK2, va="center")
@@ -402,8 +396,7 @@ def render_compact(out, W=12.0, H=15.0):
             y -= ROW
             ax.plot([L, R], [y + 0.02, y + 0.02], color=RULE, lw=1.0)
 
-    foot = (f"Sizes are author judgments: small <10, moderate 10–100, large >100 Mt{CO2} per year. "
-            "Transmission and interconnection overlap.\n"
+    foot = (f"Sizes are author judgments: small <10, moderate 10–100, large >100 Mt{CO2} per year.\n"
             "Models treat permit certainty mostly as added wind, and none covers the lawsuit limits.\n"
             "Passed by the Senate Nov. 19, 2026. Sources: bill text (SA 6883), Rhodium Group, Resources for the "
             "Future, C2ES/Greenline, NRDC, CATF.")
