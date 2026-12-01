@@ -101,3 +101,41 @@ This section supersedes the table rows above where they conflict. Evidence and t
 **Not used as anchors.** Climate Leadership Council "up to 13.5%" (a scaled-up C2ES result); SEIA (method unknown, original not read); CEBA and API/ICF (runs that predate the bill); ACP "290 Mt" (unsourced); a Purdue retrospective reported by MIT Technology Review (no paper found).
 
 **Outputs.** `permitting_infographic_compact.png` (1800x2250, 4:5) is a one-line-per-provision card for the blog post and social media; it uses the same `GROUPS` rows via a `short` field.
+
+## Update 2026-11-30: Senate passage, C2ES national run, row-by-row direction check
+
+This section supersedes earlier sections where they conflict.
+
+**Status.** The Senate adopted SA 6883 on Nov 18 (69–27, roll call 267) and passed H.R. 2347 as amended on Nov 19 (62–33, roll call 270); both read from senate.gov. That no other floor amendment changed the text is from a secondary tracker, not verified against the engrossed bill. The House had not voted at the time of this update.
+
+**New anchor (stored in `anchors()['c2es']`).** C2ES and Greenline Insights, national brief of Nov 6, 2026 (GenX, contiguous US, 2035, power sector, Sept 30 text): Central Reform "cuts annual power sector CO₂ emissions by 173 million metric tons (13 percent)" and adds 170 GW of wind, solar and storage. It replaces the four-region result (71 Mt, 9%) used before Nov 15. Values were read from the brief's text (executive summary and Methods).
+- Attribution: "emissions reductions essentially disappear without interconnection reform"; with transmission only, "under 15 GW" of added clean capacity.
+- Why that attribution is partly built in: under BAU, "new wind, solar, and battery storage in each region is limited to the capacity it would add by 2035 at its current interconnection queue completion rate", and "no new transmission capacity can be added between regions". Under reform, "regional completion rates increase toward ERCOT's historical rate".
+- Why it is an upper-end case for the bill as passed: completion rates rise in every region, but SA 6883 limits §2106 to Transmission Organizations (the brief's largest gains include 24 GW in the Southeast); about 15 GW of onshore wind is released by an assumed application of §§1401–1403 (without it, "more than 80 percent" of the emissions cut remains).
+- Gas pipeline sensitivity: reductions "remain essentially unchanged at 173 million metric tons". Power sector only; modeled as smaller peak-season gas price spikes.
+- Sensitivities use 11 representative weeks scaled to the full-year central result.
+
+**Rating changes (decided by Zeke, 2026-11-30).**
+- Interconnection queues: Moderate → Large; anchor is now the C2ES result. The LBNL queue figures moved to the page notes.
+- Transmission: stays Large. The two rows overlap and are not additive: the modeled combined power-sector effect is about 107–173 Mt/yr (RFF 2041, C2ES 2035), and Rhodium's economy-wide range is 5–148 Mt in 2040. Rhodium attributes most of its effect to transmission, C2ES to queue reform. The graphic footer and page notes say so.
+
+**Direction check of every row against the evidence available on Nov 30.** No direction changed.
+
+| Row | Direction | Evidence for | Evidence against or missing |
+|---|---|---|---|
+| Transmission | Lowers | Rhodium (largest effect), RFF (+30% capacity by 2041) | C2ES: almost no emissions cut from transmission without queue reform |
+| Interconnection queues | Lowers | C2ES national run | Depends on completion rates actually rising; §2106 excludes non-RTO regions |
+| Renewables and geothermal | Lowers, small | C2ES geothermal sensitivity: +2.6 GW, 179 vs 173 Mt (about 6 Mt) | Columbia: reviews only 0.7–1.3 months faster |
+| Historic-preservation reviews | Lowers, small | Judgment; no model | No quantitative evidence either way |
+| Offshore wind leasing | Lowers, small | Judgment; no model | No leasing expected under the current administration |
+| NEPA deadlines and lawsuit limits | Either way | Author recount (era-dependent) | No model covers it |
+| Permit certainty and deadlines | Lowers, later | C2ES, Rhodium (state note) and RFF all assume near-term wind gains | CATF: little deterrent on current actions; the same protection covers fossil permits under a future administration |
+| Damages for permit discrimination | Either way | Legal readings differ | No model |
+| Data-center cost rules | Either way | Rhodium: grid supply emits 31–90% less than off-grid gas | Higher grid costs could push load off-grid; not modeled |
+| Gas pipeline expansion | Likely raises | Rhodium: more pipeline building, LNG +8–15% | C2ES: no power-sector change; Rhodium's net stays ≤ current policy; non-power demand, production methane and exports not isolated by any model |
+| Onshore oil and gas drilling | Raises, small | RFF (Prest 2024) leakage estimate | No bill-specific model |
+| Limits on future regulation | Could raise | Earthjustice, Biber | IFP reads exception (F) as covering new rules |
+
+The two weakest directional calls are permit certainty (a net "lowers" assumes protection of clean permits outweighs protection of fossil permits over time) and gas pipelines (the only two models that include pipelines find no net increase in what they cover).
+
+**Kircher (Purdue, Nov 16 version): not used as an anchor.** Domestic energy CO2e +120 Mt/yr (95% interval −129 to +369). It is a six-flow energy-accounting identity for 2025 with Monte Carlo over four assumed scalars; no bill provision is mapped to an input. The sign follows from an assumed fossil production increase of 5% ± 3%; with that set to zero the paper reports −11 Mt (−231 to +252). Its methane baseline (0.98 Gt CO2e) comes from the author's own 2025 paper and is well above the EPA inventory. It is cited in the page notes as the dissent, with these reasons. Its code is public and was not run here.

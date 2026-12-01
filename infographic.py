@@ -1,6 +1,7 @@
 """
 Infographic: main provisions of the Bipartisan American Affordability and Jobs
-Act of 2026 (Senate substitute amendment SA 6883, Nov 10 2026) and their likely
+Act of 2026 (substitute amendment SA 6883, as passed by the Senate on Nov 19
+2026) and their likely
 emissions direction.
 
 This is a qualitative table, not a data chart. "Helps" and "scale" are author
@@ -65,9 +66,14 @@ def anchors():
     q_clean_share = (q["solar"] + q["storage"] + q["wind"]) / q_total
     q_gas_share = q["gas"] / q_total
     q_median_months = 61               # median request-to-operation, projects built in 2025
-    # C2ES / Greenline Insights (memo 9/29/26): GenX, queue reform + interregional
-    # transmission vs BAU (no new interregional lines), PJM+MISO+SPP+non-CAISO West, 2035.
-    c2es = {"mt": 71, "pct": 9, "year": 2035, "demand_share": 0.54}
+    # C2ES / Greenline Insights national brief (Nov 6 2026): GenX, contiguous US, 2035,
+    # power sector, Sept 30 text. Central Reform (queue reform + interregional transmission
+    # + ~15 GW onshore wind under project certainty) vs BAU (clean build capped at historical
+    # queue completion rates; no new interregional transfer capacity). gw: added wind, solar
+    # and storage. no_ix_gw: the same with completion rates held at historical levels
+    # ("under 15 GW"), where emissions reductions "essentially disappear".
+    # Supersedes the four-region memo of 9/29/26 (71 Mt, 9%).
+    c2es = {"mt": 173, "pct": 13, "year": 2035, "gw": 170, "no_ix_gw": 15}
     # Columbia CGEP timeline tool (Oct 21 2026), real-project replays: median months sooner
     # to the federal decision under the bill's caps (25 solar EISs, 10 wind EISs, 2010-2024).
     # Recomputed from their real_project_replays table: matches (0.7, 1.3).
@@ -107,9 +113,9 @@ GROUPS = [
              what="Planned zones with fixed connection costs in organized grid regions;\n"
                   "faster, automated studies",
              short="Planned connection zones; faster studies",
-             lean="clean", dir="down", dlab="Lowers", scale=2,
-             anchor=f"~{A['q_clean_share']*100:.0f}% of the {A['q_total']:,} GW waiting to connect is "
-                    f"solar, wind and storage; median wait {A['q_months']} months (LBNL)"),
+             lean="clean", dir="down", dlab="Lowers", scale=3,
+             anchor=f"Power-sector emissions {A['c2es']['mt']} Mt ({A['c2es']['pct']}%) lower in {A['c2es']['year']} in C2ES’s national model;\n"
+                    f"   nearly all of the cut depends on queue reform"),
         dict(name="Renewables and geothermal", sec="§§2213–2214, 2221–2228",
              what="Faster decisions on public land; annual geothermal lease sales",
              short="Faster public-land decisions; geothermal leasing",
@@ -189,7 +195,7 @@ def row_h(r):
 BOX_H = 1.72   # "Not in this bill" box incl. gap above
 
 def render(show_box, out):
-    H = 3.65 + len(GROUPS) * GROUP_H + sum(row_h(r) for _, rs in GROUPS for r in rs) + 3.70 - (0 if show_box else BOX_H)
+    H = 3.65 + len(GROUPS) * GROUP_H + sum(row_h(r) for _, rs in GROUPS for r in rs) + 3.94 - (0 if show_box else BOX_H)
 
     fig = plt.figure(figsize=(W, H), dpi=150)
     fig.patch.set_facecolor(SURFACE)
@@ -214,14 +220,14 @@ def render(show_box, out):
 
 
     y = H - 0.5
-    ax.text(L, y, "What’s in the Senate permitting deal", fontsize=30,
+    ax.text(L, y, "What’s in the Senate permitting bill", fontsize=30,
             fontweight="bold", color=INK, va="top")
     y -= 0.68
     ax.text(L, y, "…and what it could mean for US emissions", fontsize=21,
             color=INK2, va="top")
     y -= 0.58
     ax.text(L, y, "Bipartisan American Affordability and Jobs Act of 2026 "
-            "(Senate substitute, Nov. 10, 2026) · updated Nov. 15, 2026", fontsize=14, color=INK3, va="top")
+            "(as passed by the Senate, Nov. 19, 2026) · updated Nov. 30, 2026", fontsize=14, color=INK3, va="top")
 
     # scale key
     y -= 0.78
@@ -302,15 +308,18 @@ def render(show_box, out):
         "neutral provisions can protect either side later.",
         f"Modeled net effect of the grid and pipeline provisions: US emissions {A['rhg']['mt'][0]}–{A['rhg']['mt'][2]} Mt lower in {A['rhg']['year']} "
         f"(Rhodium); power sector {A['rff']['mt']} Mt lower in {A['rff']['year']} (RFF).",
-        "Both modeled the Sept. 30 text. No model covers permit certainty, the lawsuit limits or the revised text.",
+        f"Transmission and interconnection work together, so their sizes overlap: with both, power-sector {CO2} is "
+        f"{A['c2es']['mt']} Mt lower in {A['c2es']['year']} (C2ES).",
+        "All three modeled the Sept. 30 text. They treat permit certainty only as added wind; none covers the lawsuit "
+        "limits or the text as passed.",
         "NEPA anchor is a global comparison; US-only, it is roughly even and hinges on how much coal new pipelines displace.",
         "NEPA: federal environmental-review law · EIS: its most detailed review · "
         "FERC: federal grid regulator · LNG: liquefied natural gas",
     ]
-    ax.text(L, 1.97, "\n".join(foot), fontsize=11.5, color=INK3, va="top",
+    ax.text(L, 2.21, "\n".join(foot), fontsize=11.5, color=INK3, va="top",
             linespacing=1.5)
-    ax.text(L, 0.62, "Sources: bill text (SA 6883); Rhodium Group; RFF (2024, 2026); Bennon & Wilson (2023); CEQ; Columbia CGEP; "
-            "LBNL; CATF; IFP; Earthjustice.",
+    ax.text(L, 0.62, "Sources: bill text (SA 6883); Rhodium; RFF (2024, 2026); C2ES/Greenline; Bennon & Wilson (2023); CEQ; "
+            "Columbia CGEP; CATF; IFP; Earthjustice.",
             fontsize=11.5, color=INK3, va="top")
     ax.text(R, 0.3, "Zeke Hausfather · The Climate Brink", fontsize=12.5,
             color=INK3, va="top", ha="right")
@@ -346,12 +355,12 @@ def render_compact(out, W=12.0, H=15.0):
     bh = 1.08
     ax.add_patch(FancyBboxPatch((L, y - bh), R - L, bh, boxstyle="round,pad=0,rounding_size=0.12",
                                 facecolor="#f0efec", edgecolor="none"))
-    rh, rf = A["rhg"], A["rff"]
+    rh, rf, c2 = A["rhg"], A["rff"], A["c2es"]
     ax.text(L + 0.25, y - 0.2, f"Modeled together, the grid and pipeline provisions lower US emissions",
             fontsize=17, fontweight="bold", color=INK, va="top")
     ax.text(L + 0.25, y - 0.62,
-            f"by {rh['mt'][0]}–{rh['mt'][2]} million tons in {rh['year']} (Rhodium Group); "
-            f"power sector {rf['pct']}% lower in {rf['year']} (RFF)",
+            f"by {rh['mt'][0]}–{rh['mt'][2]} million tons in {rh['year']} (Rhodium); "
+            f"power sector {rf['pct']}–{c2['pct']}% lower in {c2['year']}–{rf['year'] % 100} (RFF, C2ES)",
             fontsize=16, color=INK2, va="top")
     y -= bh
 
@@ -387,10 +396,12 @@ def render_compact(out, W=12.0, H=15.0):
             y -= ROW
             ax.plot([L, R], [y + 0.02, y + 0.02], color=RULE, lw=1.0)
 
-    foot = (f"Sizes are author judgments: small <10, moderate 10–100, large >100 Mt{CO2} per year.\n"
-            "Models covered the Sept. 30 text; none covers permit certainty, the lawsuit limits or the "
-            "Nov. 10 revised text.\n"
-            "Sources: bill text (SA 6883), Rhodium Group, Resources for the Future, Columbia CGEP, CATF.")
+    foot = (f"Sizes are author judgments: small <10, moderate 10–100, large >100 Mt{CO2} per year. "
+            "Transmission and interconnection overlap.\n"
+            "Models covered the Sept. 30 text and treat permit certainty only as added wind; none covers the "
+            "lawsuit limits.\n"
+            "Passed by the Senate Nov. 19, 2026. Sources: bill text (SA 6883), Rhodium Group, Resources for the "
+            "Future, C2ES/Greenline, CATF.")
     ax.text(L, 1.2, foot, fontsize=11.5, color=INK3, va="top", linespacing=1.5)
     ax.text(L, 0.3, "Full scorecard: hausfath.github.io/permitting-scorecard-2026", fontsize=12.5,
             color=INK3, va="top")

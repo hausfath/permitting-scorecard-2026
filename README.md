@@ -1,6 +1,6 @@
-# Senate permitting deal scorecard
+# Senate permitting bill scorecard
 
-A provision-by-provision scorecard of the **Bipartisan American Affordability and Jobs Act of 2026** (as amended by the Senate substitute printed November 10, 2026). For each provision it shows who it helps today (clean energy, fossil fuels, or both) and the likely direction and rough scale of its effect on US emissions.
+A provision-by-provision scorecard of the **Bipartisan American Affordability and Jobs Act of 2026** (as passed by the Senate on November 19, 2026). For each provision it shows who it helps today (clean energy, fossil fuels, or both) and the likely direction and rough scale of its effect on US emissions.
 
 **View it:** https://hausfath.github.io/permitting-scorecard-2026/
 
@@ -21,7 +21,7 @@ By Zeke Hausfather, [The Climate Brink](https://www.theclimatebrink.com/).
 
 ## How it's built
 
-All provision text, ratings and context numbers live in one place, the `GROUPS` list in `infographic.py`. The numbers shown as anchors (the Rhodium Group and RFF model results, the queue shares and the Columbia timeline medians) are computed or stored in `anchors()` rather than typed in by hand.
+All provision text, ratings and context numbers live in one place, the `GROUPS` list in `infographic.py`. The numbers shown as anchors (the Rhodium Group, RFF and C2ES model results and the Columbia timeline medians) are computed or stored in `anchors()` rather than typed in by hand.
 
 ```bash
 pip install matplotlib        # Arial is used if installed; DejaVu Sans supplies the arrow glyphs
@@ -33,17 +33,20 @@ To change a rating or a description, edit `GROUPS` in `infographic.py`, then run
 
 ## Important caveats
 
-- **The ratings are the author's qualitative judgments.** Two models cover the grid and pipeline provisions together: [Rhodium Group](https://rhg.com/research/baaja-us-energy-system-impacts/) finds US emissions 5–148 Mt lower in 2040, and [Resources for the Future](https://www.rff.org/publications/issue-briefs/projected-effects-of-the-bipartisan-american-affordability-and-jobs-act-on-the-power-sector/) finds power-sector CO₂ 107 Mt (6%) lower in 2041. Neither separates the provisions, and no model covers permit certainty, the lawsuit limits or the revised text. The scale key (small <10, moderate 10–100, large >100 MtCO₂/yr) sets rough orders of magnitude, not estimates.
+- **The ratings are the author's qualitative judgments.** Three models cover the grid provisions: [Rhodium Group](https://rhg.com/research/baaja-us-energy-system-impacts/) finds US emissions 5–148 Mt lower in 2040, [Resources for the Future](https://www.rff.org/publications/issue-briefs/projected-effects-of-the-bipartisan-american-affordability-and-jobs-act-on-the-power-sector/) finds power-sector CO₂ 107 Mt (6%) lower in 2041, and [C2ES and Greenline Insights](https://www.greenlineinsights.com/s/National-BAAJA-Modeling-Issue-Brief_C2ES_GLI-110626.pdf) find it 173 Mt (13%) lower in 2035. They treat permit certainty only as added wind capacity, and none covers the lawsuit limits or the text as passed. One accounting exercise ([Kircher, Purdue](https://kevinjkircher.com/wp-content/uploads/2026/11/BAAJA-potential-impacts.pdf)) finds an increase of 120 Mt a year (95% range −129 to +369), which follows from an assumed 5% rise in fossil fuel production.
+- **Transmission and interconnection are both rated large, but they overlap and should not be added.** Modeled together they cut roughly 107–173 Mt a year from the power sector, and the models disagree on which of the two does the work. The scale key (small <10, moderate 10–100, large >100 MtCO₂/yr) sets rough orders of magnitude, not estimates.
 - **The numbers are context anchors, not estimates of the bill's effect.** Assumptions (capacity factors, displaced emission rates) are stated in `METHODS.md`.
 - **"Helps" reflects who faces federal obstacles and most NEPA reviews today.** Several provisions are neutral on their face and could protect either side under a future administration.
 - **§1401 appears twice.** Its protection of issued permits could shield wind and solar ("Permit certainty" row), but legal analysts warn its broad wording could also hinder future pollution rules for operating facilities ("Limits on future regulation" row).
-- **The scorecard reflects the Senate substitute amendment (SA 6883) printed in the Congressional Record on Nov. 10, 2026** (updated Nov. 15, 2026). The models cited ran on the Sept. 30 text.
+- **The scorecard reflects the bill as passed by the Senate on Nov. 19, 2026** (H.R. 2347 as amended by substitute SA 6883, printed in the Congressional Record on Nov. 10; updated Nov. 30, 2026). The House had not voted as of this update. The models cited ran on the Sept. 30 text.
 
 ## Sources
 
 - Bill text as amended: [SA 6883, Congressional Record, Nov. 10, 2026](https://www.govinfo.gov/content/pkg/CREC-2026-11-10/pdf/CREC-2026-11-10-pt1-PgS5471-13.pdf); as introduced: [S. 5653](https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm)
 - [Rhodium Group (Nov. 2, 2026)](https://rhg.com/research/baaja-us-energy-system-impacts/) and [Resources for the Future (Oct. 29, 2026)](https://www.rff.org/publications/issue-briefs/projected-effects-of-the-bipartisan-american-affordability-and-jobs-act-on-the-power-sector/), model runs of the grid and pipeline provisions
-- [C2ES & Greenline Insights (2026)](https://www.greenlineinsights.com/interconnection-and-transmission-reform), GenX modeling of interconnection queue reform and interregional transmission
+- [C2ES & Greenline Insights (Nov. 6, 2026)](https://www.greenlineinsights.com/s/National-BAAJA-Modeling-Issue-Brief_C2ES_GLI-110626.pdf), national GenX modeling of interconnection queue reform and interregional transmission
+- [Kircher (Purdue), Nov. 16, 2026 version](https://kevinjkircher.com/wp-content/uploads/2026/11/BAAJA-potential-impacts.pdf), the one analysis finding higher emissions
+- Senate roll call votes [267](https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00267.htm) and [270](https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00270.htm)
 - [NRDC, Assessment of BAAJA (Oct. 19, 2026)](https://www.nrdc.org/media/nrdc-assessment-baaja-2026-permitting-transmission-bill) and [Biber, Legal Planet (Oct. 16, 2026)](https://legal-planet.org/2026/10/16/a-major-problem-with-permit-certainty/), on §1401 and future regulation
 - [Princeton REPEAT (2022)](https://zenodo.org/records/7106176), transmission and the IRA (cited in METHODS)
 - [Bennon & Wilson (2023)](https://www.elr.info/sites/default/files/files-general/53.10836.pdf), NEPA litigation over large energy and transport projects (Table 1 recounted by the author)

@@ -30,8 +30,8 @@ ANCHOR_SOURCE = {
     "NEPA deadlines and lawsuit limits": (
         "Bennon & Wilson (2023), Table 1; emissions weighting: author's preliminary recount of CEQ EIS data",
         "https://github.com/hausfath/permitting-scorecard-2026/blob/main/bw_recount/SUMMARY.md"),
-    "Interconnection queues": ("LBNL, Queued Up 2026 edition; author calculation",
-                               "https://emp.lbl.gov/publications/queued-2026-edition-characteristics"),
+    "Interconnection queues": ("C2ES & Greenline Insights, national modeling brief (Nov. 6, 2026)",
+                               "https://www.greenlineinsights.com/s/National-BAAJA-Modeling-Issue-Brief_C2ES_GLI-110626.pdf"),
     "Permit certainty and deadlines": (
         "Clean Air Task Force (Nov. 12, 2026)",
         "https://www.catf.us/2026/11/even-after-managers-amendment-baajas-permitting-certainty-provisions-may-not-prevent-near-term-actions-stop-clean-energy-projects/"),
@@ -43,15 +43,39 @@ ANCHOR_SOURCE = {
 }
 NOTES = [
     "Scale ratings are the author's qualitative judgments of how much each provision could change US "
-    "emissions. Two models now cover the grid and pipeline provisions together. Rhodium Group finds US "
+    "emissions. Three models now cover the grid provisions, two of them with pipelines. Rhodium Group finds US "
     f"emissions {ig.A['rhg']['mt'][0]}-{ig.A['rhg']['mt'][2]} Mt lower in {ig.A['rhg']['year']} across its three scenarios "
     f"({ig.A['rhg']['mt'][1]} Mt in the middle one); Resources for the Future finds power-sector CO2 "
-    f"{ig.A['rff']['mt']} Mt ({ig.A['rff']['pct']}%) lower in {ig.A['rff']['year']}. Neither separates transmission from "
-    "interconnection or pipelines, so the row sizes remain judgments. Both modeled the Sept. 30 text. No model covers "
-    "permit certainty, the lawsuit limits or the revised text.",
-    "Transmission stays 'large' although the central modeled net effect of transmission, interconnection and "
-    "pipelines together is about 100 Mt: Rhodium reports transmission as its largest effect and the pipeline "
-    "provisions push the other way. Rating it 'moderate' would also be defensible.",
+    f"{ig.A['rff']['mt']} Mt ({ig.A['rff']['pct']}%) lower in {ig.A['rff']['year']}; C2ES and Greenline Insights find it "
+    f"{ig.A['c2es']['mt']} Mt ({ig.A['c2es']['pct']}%) lower in {ig.A['c2es']['year']}. All three modeled the Sept. 30 text. "
+    "They represent permit certainty only as added wind capacity, and none covers the lawsuit limits or the text as "
+    "passed. The row sizes remain judgments.",
+    "Transmission and interconnection are both rated 'large' (interconnection moved up from 'moderate' on Nov. 30), "
+    "but the two overlap and should not be added: modeled together they cut roughly "
+    f"{ig.A['rff']['mt']}-{ig.A['c2es']['mt']} Mt a year from the power sector. The models disagree on which does the "
+    "work. Rhodium reports transmission as its largest effect. In the C2ES model, emissions reductions 'essentially "
+    f"disappear without interconnection reform': transmission alone adds under {ig.A['c2es']['no_ix_gw']} GW of wind, "
+    f"solar and storage, against {ig.A['c2es']['gw']} GW with queue reform. That split follows from the C2ES baseline, "
+    "which caps new clean capacity at historical queue completion rates.",
+    "The C2ES figure is an upper-end case for the bill as passed. It assumes queue completion rates in every region "
+    "rise toward the rate in Texas, while the revised text limits consolidated interconnection planning (sec. 2106) "
+    "to regions with a Transmission Organization; its baseline allows no new transfer capacity between regions; and "
+    "up to a fifth of its emissions cut comes from an assumed 15 GW of onshore wind released by permit certainty.",
+    f"Context for the interconnection row: about {ig.A['q_clean_share']*100:.0f}% of the {ig.A['q_total']:,} GW waiting "
+    f"to connect is solar, wind and storage, and projects built in 2025 waited a median {ig.A['q_months']} months (LBNL).",
+    "One analysis finds the opposite sign. Kevin Kircher (Purdue, Nov. 16) estimates domestic energy emissions 120 Mt "
+    "a year higher (95% range -129 to +369). It is an energy-accounting exercise rather than a model of the bill's "
+    "provisions, and the increase follows from an assumed 5% rise in US fossil fuel production; with no production "
+    "effect it finds an 11 Mt decrease. It does raise gaps in the other models: the two power-sector models leave "
+    "out methane from oil and gas production, and C2ES uses the same electricity demand with and without the bill. "
+    "Those gaps are part of why the "
+    "fossil rows are rated on judgment, with two of them 'size unknown'.",
+    "Gas pipelines: C2ES finds that added pipeline capacity leaves its power-sector result unchanged, and Rhodium's "
+    "economy-wide result stays at or below current policy with pipelines included. The 'likely raises' rating rests "
+    "on effects outside the power sector (other gas demand, production methane and exports), which are less well "
+    "modeled.",
+    "Status: the Senate adopted substitute amendment SA 6883 on Nov. 18 (69-27) and passed the bill, H.R. 2347 as "
+    "amended, on Nov. 19 (62-33). The House has not yet voted; if it changes the text, the bill returns to the Senate.",
     "Revised text (substitute amendment SA 6883, Nov. 10, 2026): sec. 1401 now bars interference with a project's "
     "'operation at normal capacity' (was 'full capacity') and adds an exception for actions 'taken pursuant to any "
     "applicable law or regulation' plus a general savings clause. Supporters read the exception as covering new "
@@ -60,7 +84,8 @@ NOTES = [
     "(remand only, no vacatur or injunction) is unchanged.",
     "Permit certainty moved from 'moderate' to 'size unknown' on Nov. 15: the Clean Air Task Force concludes the "
     "provisions 'may have little deterrent effect' on the current administration's actions against wind, so the "
-    "benefit depends mostly on future administrations.",
+    "benefit depends mostly on future administrations. The models are more optimistic by assumption: C2ES lets "
+    "about 15 GW of stalled onshore wind proceed, and Rhodium's state-level note lets a few GW of offshore wind finish.",
     "Data-center cost rules (sec. 2107) are a new row. Rhodium finds supplying added data-center load from the grid "
     f"emits {ig.A['rhg']['dc_pct'][0]}-{ig.A['rhg']['dc_pct'][1]}% less than off-grid gas, but the rules raise data centers' "
     "grid costs, which could push some off-grid. That leakage is not modeled.",
@@ -96,8 +121,14 @@ SOURCES = [
      "https://ifp.org/wp-content/uploads/Project-Certainty-Fixes-in-the-Managers-Amendment.pdf"),
     ("Earthjustice, takeaways on the manager's amendment (Nov. 8, 2026)",
      "https://earthjustice.org/document/baaja-updated-managers-amendment-analysis"),
-    ("C2ES & Greenline Insights, grid impacts of interconnection queue reform and interregional transmission (2026)",
-     "https://www.greenlineinsights.com/interconnection-and-transmission-reform"),
+    ("C2ES & Greenline Insights, National grid and economic impacts of BAAJA (Nov. 6, 2026)",
+     "https://www.greenlineinsights.com/s/National-BAAJA-Modeling-Issue-Brief_C2ES_GLI-110626.pdf"),
+    ("Rhodium Group, The impact of permitting reform on state-level residential electricity prices and bills (Nov. 12, 2026)",
+     "https://rhg.com/wp-content/uploads/2026/11/The-Impact-of-Permitting-Reform-on-State-level-Residential-Electricity-Prices-and-Bills.pdf"),
+    ("Kevin Kircher, Potential impacts of BAAJA on United States energy systems (Nov. 16, 2026 version)",
+     "https://kevinjkircher.com/wp-content/uploads/2026/11/BAAJA-potential-impacts.pdf"),
+    ("US Senate roll call votes 267 (substitute amendment) and 270 (passage), Nov. 18-19, 2026",
+     "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00270.htm"),
     ("Bennon & Wilson, NEPA litigation over large energy and transport projects (ELR, 2023)",
      "https://www.elr.info/sites/default/files/files-general/53.10836.pdf"),
     ("CEQ, Environmental Impact Statement Timelines database (2010-2017 and 2010-2024 editions)",
@@ -273,9 +304,9 @@ footer {{ font-size: .9rem; color: var(--ink3); }}
 
 <div class="wrap">
   <header>
-    <h1>What's in the Senate permitting deal, and what it could mean for US emissions</h1>
+    <h1>What's in the Senate permitting bill, and what it could mean for US emissions</h1>
     <p class="dek">A provision-by-provision scorecard of the Bipartisan American Affordability and Jobs Act of 2026: who each part helps today, and the likely direction and rough scale of its effect on US emissions.</p>
-    <p class="meta">Senate substitute of Nov. 10, 2026 · Updated Nov. 15, 2026 · Analysis by {credit}</p>
+    <p class="meta">As passed by the Senate, Nov. 19, 2026 · Updated Nov. 30, 2026 · Analysis by {credit}</p>
   </header>
 
   <div class="key" aria-label="Emissions scale key">
@@ -307,7 +338,7 @@ footer {{ font-size: .9rem; color: var(--ink3); }}
 
   <section class="fig">
     <h2>The graphic</h2>
-    <img src="permitting_infographic_social.png" width="{img_w}" height="{img_h}" loading="lazy" alt="Scorecard graphic of the Senate permitting deal: provisions grouped as mostly helping clean energy, cutting both ways, or mostly helping fossil fuels, each with its likely emissions direction and scale, matching the table above.">
+    <img src="permitting_infographic_social.png" width="{img_w}" height="{img_h}" loading="lazy" alt="Scorecard graphic of the Senate permitting bill: provisions grouped as mostly helping clean energy, cutting both ways, or mostly helping fossil fuels, each with its likely emissions direction and scale, matching the table above.">
   </section>
 
   <section>
@@ -315,7 +346,7 @@ footer {{ font-size: .9rem; color: var(--ink3); }}
     <ul>{sources}</ul>
   </section>
 
-  <footer>Ratings are qualitative and reflect the Senate draft as released; they may change with the manager's amendment.</footer>
+  <footer>Ratings are qualitative and reflect the bill as passed by the Senate on Nov. 19, 2026; they may change if the House amends it.</footer>
 </div>
 
 <script>
@@ -356,7 +387,7 @@ def build_site(data, csv_text):
     title_end = page.index("</title>") + len("</title>")
     title = page[:title_end]
     rest = page[title_end:]
-    desc = ("Provision-by-provision scorecard of the 2026 Senate permitting deal: who each part helps "
+    desc = ("Provision-by-provision scorecard of the 2026 Senate permitting bill: who each part helps "
             "and its likely effect on US emissions. By " + CREDIT + ".")
     head = f"""<!doctype html>
 <html lang="en">
@@ -365,7 +396,7 @@ def build_site(data, csv_text):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {title}
 <meta name="description" content="{html.escape(desc)}">
-<meta property="og:title" content="What's in the Senate permitting deal">
+<meta property="og:title" content="What's in the Senate permitting bill">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{SITE_URL}">
